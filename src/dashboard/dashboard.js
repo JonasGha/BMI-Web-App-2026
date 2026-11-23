@@ -108,9 +108,31 @@ function renderOverviewStats(trackings) {
     if (previous && bmiTrendEl && bmiChangeEl) {
         const diff = latest.bmi - previous.bmi;
         const sign = diff > 0 ? '+' : '';
+        const arrow = diff < 0 ? '↘ ' : diff > 0 ? '↗ ' : '→ ';
         bmiTrendEl.textContent = diff < 0 ? 'Decreasing' : diff > 0 ? 'Increasing' : 'Stable';
-        bmiChangeEl.textContent = `${sign}${diff.toFixed(1)} since last entry`;
+        bmiChangeEl.textContent = `${arrow}${sign}${diff.toFixed(1)} since last entry`;
+        bmiChangeEl.classList.toggle('trend-down', diff < 0);
+        bmiChangeEl.classList.toggle('trend-up', diff > 0);
     }
+
+    // Position auf der BMI-Skala (15–40)
+    const marker = document.getElementById('bmi-marker');
+    if (marker) {
+        const percent = Math.min(100, Math.max(0, ((latest.bmi - 15) / (40 - 15)) * 100));
+        requestAnimationFrame(() => {
+            marker.style.left = `${percent}%`;
+        });
+    }
+}
+
+/**
+ * Reads a color from the shared theme (CSS variable) with a fallback.
+ * @param {string} name
+ * @param {string} fallback
+ */
+function themeColor(name, fallback) {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || fallback;
 }
 
 /**
@@ -165,6 +187,37 @@ function renderChart(trackings) {
     const labels = trackings.map((t) => t.formattedDate);
     const bmiValues = trackings.map((t) => t.bmi);
 
+    // Ein vorheriges Diagramm entfernen, wenn die Seite erneut geladen wird
+    const existingChart = Chart.getChart(canvas);
+    if (existingChart) existingChart.destroy();
+
+    const primary = themeColor('--color-primary', '#4f46e5');
+    const surface = themeColor('--color-surface', '#ffffff');
+    const muted = themeColor('--color-muted', '#64748b');
+    const border = themeColor('--color-border', '#e4e7ef');
+    const text = themeColor('--color-text', '#0f172a');
+    const normalBand = themeColor('--cat-normal-bg', '#dcfce7');
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+
+    const yMin = Math.floor(Math.min(...bmiValues) - 2);
+    const yMax = Math.ceil(Math.max(...bmiValues) + 2);
+
+    // Hinterlegt den Normalbereich (18,5–25) als Band
+    const normalRangePlugin = {
+        id: 'normalRange',
+        beforeDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            const top = scales.y.getPixelForValue(Math.min(25, scales.y.max));
+            const bottom = scales.y.getPixelForValue(Math.max(18.5, scales.y.min));
+            if (bottom <= top) return;
+            ctx.save();
+            ctx.fillStyle = normalBand;
+            ctx.globalAlpha = 0.55;
+            ctx.fillRect(chartArea.left, top, chartArea.right - chartArea.left, bottom - top);
+            ctx.restore();
+        }
+    };
+
     new Chart(canvas, {
         type: 'line',
         data: {
@@ -173,50 +226,78 @@ function renderChart(trackings) {
                 {
                     label: 'BMI History',
                     data: bmiValues,
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    borderColor: primary,
+                    backgroundColor: (context) => {
+                        const { ctx, chartArea } = context.chart;
+                        if (!chartArea) return 'transparent';
+                        const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+                        gradient.addColorStop(0, 'rgba(99, 102, 241, 0.28)');
+                        gradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
+                        return gradient;
+                    },
                     borderWidth: 3,
                     fill: true,
-                    tension: 0.3,
-                    pointBackgroundColor: '#2563eb',
-                    pointBorderColor: '#ffffff',
-                    pointBorderWidth: 2,
+                    tension: 0.4,
+                    pointBackgroundColor: surface,
+                    pointBorderColor: primary,
+                    pointBorderWidth: 3,
                     pointRadius: 5,
-                    pointHoverRadius: 7
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: primary,
+                    pointHoverBorderColor: surface
                 }
             ]
         },
+        plugins: [normalRangePlugin],
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
             scales: {
                 y: {
-                    min: Math.floor(Math.min(...bmiValues) - 2),
-                    max: Math.ceil(Math.max(...bmiValues) + 2),
+                    min: yMin,
+                    max: yMax,
                     ticks: {
-                        stepSize: 1
+                        stepSize: 1,
+                        color: muted,
+                        font: { family: fontFamily, size: 12 },
+                        padding: 8
                     },
-                    title: {
-                        display: true,
-                        text: 'BMI'
-                    }
+                    grid: {
+                        color: border,
+                        drawTicks: false
+                    },
+                    border: { display: false }
                 },
                 x: {
-                    title: {
-                        display: true,
-                        text: 'Tracked Date'
-                    }
+                    ticks: {
+                        color: muted,
+                        font: { family: fontFamily, size: 12 },
+                        padding: 8
+                    },
+                    grid: { display: false },
+                    border: { display: false }
                 }
             },
             plugins: {
                 legend: {
-                    display: true,
-                    position: 'top'
+                    display: false
                 },
                 tooltip: {
+                    backgroundColor: text,
+                    titleColor: surface,
+                    bodyColor: surface,
+                    titleFont: { family: fontFamily, weight: '600' },
+                    bodyFont: { family: fontFamily },
+                    padding: 12,
+                    cornerRadius: 10,
+                    displayColors: false,
                     callbacks: {
                         label: function (context) {
-                            return ` BMI: ${context.parsed.y}`;
+                            return `BMI: ${context.parsed.y.toFixed(1)}`;
                         }
                     }
                 }

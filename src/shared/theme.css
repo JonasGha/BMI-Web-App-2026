@@ -1,0 +1,191 @@
+/* =========================================================
+   Gemeinsames Design (Farben, Schrift, Abstände)
+   Wird von der Startseite und jeder Unterseite eingebunden,
+   damit alle Seiten gleich aussehen – auch einzeln geöffnet.
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system,
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Flächen */
+    --color-bg: #f3f5fb;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-hover: #eef2ff;
+    --color-border: #e4e7ef;
+
+    /* Text */
+    --color-text: #0f172a;
+    --color-text-soft: #334155;
+    --color-muted: #64748b;
+
+    /* Akzent */
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-soft: #eef2ff;
+    --color-primary-contrast: #ffffff;
+    --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+
+    /* Status */
+    --color-danger: #dc2626;
+    --color-success: #059669;
+
+    /* BMI-Kategorien */
+    --cat-under-bg: #e0f2fe;
+    --cat-under-fg: #0369a1;
+    --cat-normal-bg: #dcfce7;
+    --cat-normal-fg: #15803d;
+    --cat-over-bg: #fef3c7;
+    --cat-over-fg: #b45309;
+    --cat-obese-bg: #fee2e2;
+    --cat-obese-fg: #b91c1c;
+
+    /* Form */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 40px rgba(79, 70, 229, 0.12);
+    --ring: 0 0 0 4px rgba(99, 102, 241, 0.18);
+
+    --transition: 160ms ease;
+}
+
+/* Dunkles Design: per Einstellung (data-theme) oder Systemvorgabe */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #0b1020;
+    --color-surface: #131a2e;
+    --color-surface-muted: #172038;
+    --color-hover: #1e2947;
+    --color-border: #26314f;
+
+    --color-text: #f1f5f9;
+    --color-text-soft: #cbd5e1;
+    --color-muted: #94a3b8;
+
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+    --color-primary-soft: rgba(129, 140, 248, 0.14);
+    --color-primary-contrast: #0b1020;
+
+    --color-danger: #f87171;
+    --color-success: #34d399;
+
+    --cat-under-bg: rgba(56, 189, 248, 0.15);
+    --cat-under-fg: #7dd3fc;
+    --cat-normal-bg: rgba(74, 222, 128, 0.15);
+    --cat-normal-fg: #86efac;
+    --cat-over-bg: rgba(251, 191, 36, 0.15);
+    --cat-over-fg: #fcd34d;
+    --cat-obese-bg: rgba(248, 113, 113, 0.15);
+    --cat-obese-fg: #fca5a5;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.35);
+    --ring: 0 0 0 4px rgba(129, 140, 248, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+
+        --color-bg: #0b1020;
+        --color-surface: #131a2e;
+        --color-surface-muted: #172038;
+        --color-hover: #1e2947;
+        --color-border: #26314f;
+
+        --color-text: #f1f5f9;
+        --color-text-soft: #cbd5e1;
+        --color-muted: #94a3b8;
+
+        --color-primary: #818cf8;
+        --color-primary-hover: #a5b4fc;
+        --color-primary-soft: rgba(129, 140, 248, 0.14);
+        --color-primary-contrast: #0b1020;
+
+        --color-danger: #f87171;
+        --color-success: #34d399;
+
+        --cat-under-bg: rgba(56, 189, 248, 0.15);
+        --cat-under-fg: #7dd3fc;
+        --cat-normal-bg: rgba(74, 222, 128, 0.15);
+        --cat-normal-fg: #86efac;
+        --cat-over-bg: rgba(251, 191, 36, 0.15);
+        --cat-over-fg: #fcd34d;
+        --cat-obese-bg: rgba(248, 113, 113, 0.15);
+        --cat-obese-fg: #fca5a5;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.35);
+        --ring: 0 0 0 4px rgba(129, 140, 248, 0.25);
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+/* Seitenkopf, den alle Unterseiten gleich nutzen */
+.page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.page-heading p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-muted);
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

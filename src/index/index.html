@@ -8,30 +8,55 @@
 
     <title>BMI Calculator</title>
 
+    <link rel="stylesheet" href="../shared/theme.css">
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
 
     <!-- Header -->
-    <div class="header">
-        <div class="logo">BMI Tracker</div>
-    </div>
+    <header class="header">
+        <a class="logo" href="#" onclick="LoadPage('../dashboard/dashboard.html'); return false;">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h4l3-7 4 14 3-7h4"/>
+                </svg>
+            </span>
+            <span class="logo-text">BMI <span>Tracker</span></span>
+        </a>
+    </header>
 
     <!-- Main Layout -->
     <div class="main-layout">
 
         <!-- Sidebar -->
-        <div class="sidebar">
+        <nav class="sidebar" aria-label="Hauptnavigation">
+            <div class="sidebar-inner">
 
-            <div><a href="#" onclick="LoadPage('../dashboard/dashboard.html'); return false;">Übersicht</a></div>
-            <div><a href="#" onclick="LoadPage('../forms/forms.html'); return false;">Eingabe</a></div>
-            <div><a href="#" onclick="LoadPage('../settings/settings.html'); return false;">Einstellungen</a></div>
+            <div><a href="#" data-page="../dashboard/dashboard.html" onclick="LoadPage('../dashboard/dashboard.html'); return false;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+                </svg>
+                <span>Übersicht</span>
+            </a></div>
+            <div><a href="#" data-page="../forms/forms.html" onclick="LoadPage('../forms/forms.html'); return false;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <span>Eingabe</span>
+            </a></div>
+            <div><a href="#" data-page="../settings/settings.html" onclick="LoadPage('../settings/settings.html'); return false;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Einstellungen</span>
+            </a></div>
+            </div>
 
-        </div>
+        </nav>
 
         <!-- Body -->
-        <div class="body-container">
+        <main class="body-container">
 
             <custom-body>
 
@@ -39,17 +64,17 @@
 
             </custom-body>
 
-        </div>
+        </main>
     </div>
 
     <!-- Footer -->
-    <div class="footer">
+    <footer class="footer">
 
         <div>
             © 2026 BMI Tracker
         </div>
 
-    </div>
+    </footer>
 
     <script>
         async function LoadPage(url)
@@ -59,6 +84,14 @@
                 console.log("Loading Page: " + url);
                 const container = document.getElementById("custom-body");
                 if (!container) return;
+
+                // Aktiven Menüpunkt hervorheben
+                document.querySelectorAll(".sidebar a[data-page]").forEach(link => {
+                    const active = link.getAttribute("data-page") === url;
+                    link.classList.toggle("active", active);
+                    if (active) link.setAttribute("aria-current", "page");
+                    else link.removeAttribute("aria-current");
+                });
 
                 const response = await fetch(url);
                 if (!response.ok) {
@@ -100,7 +133,8 @@
                     const src = script.getAttribute("src");
                     if (src) {
                         const scriptUrl = new URL(src, new URL(url, window.location.href)).href;
-                        if (scriptUrl.startsWith("http://") || scriptUrl.startsWith("https://")) {
+                        // Fremde Bibliotheken (CDN) nur einmal laden, eigene Skripte bei jedem Seitenwechsel neu ausführen
+                        if (new URL(scriptUrl).origin !== window.location.origin) {
                             await new Promise((resolve) => {
                                 const existing = document.querySelector(`script[src="${scriptUrl}"]`);
                                 if (existing) {
@@ -137,13 +171,18 @@
 
                 // Dispatch DOMContentLoaded event for any listeners
                 document.dispatchEvent(new Event("DOMContentLoaded"));
+
+                // Sanft einblenden
+                container.classList.remove("page-enter");
+                void container.offsetWidth;
+                container.classList.add("page-enter");
             }
             catch (e)
             {
                 console.error("Error loading page:", e);
                 const container = document.getElementById("custom-body");
                 if (container) {
-                    container.innerHTML = `<div style="color: red; padding: 20px;">Failed to load page: ${e.message}</div>`;
+                    container.innerHTML = `<div class="load-error">Seite konnte nicht geladen werden: ${e.message}</div>`;
                 }
             }
         }

@@ -1,45 +1,20 @@
-
-/* =========================
-   General
-   ========================= */
-
-* {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #1f2937;
-    background-color: #f4f6f8;
-}
+/* Farben und Grundstil kommen aus ../shared/theme.css */
 
 /* =========================
    Dashboard Container
    ========================= */
 
 .dashboard-wrapper {
-    max-width: 1000px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
-.dashboard-title-bar h1 {
-    margin: 0;
-    font-size: 26px;
-    font-weight: 700;
-    color: #111827;
-}
-
-.dashboard-title-bar .subtitle {
-    margin: 6px 0 0 0;
-    font-size: 14px;
-    color: #6b7280;
+/* Nur wenn die Seite allein geöffnet wird (nicht in der Startseite) */
+body > .dashboard-wrapper {
+    padding: 32px 24px;
 }
 
 /* =========================
@@ -48,42 +23,226 @@ body {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
 }
 
 .stat-card {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+
     display: flex;
     flex-direction: column;
     gap: 6px;
+
+    padding: 22px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
 }
 
 .stat-label {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 650;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #6b7280;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.stat-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.stat-icon--cyan {
+    background: rgba(6, 182, 212, 0.12);
+    color: #0891b2;
+}
+
+.stat-icon--violet {
+    background: rgba(139, 92, 246, 0.12);
+    color: #7c3aed;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .stat-value {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1f2937;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-value.small {
-    font-size: 20px;
+    font-size: 24px;
+    letter-spacing: -0.01em;
 }
 
 .stat-subtext {
     font-size: 13px;
-    color: #6b7280;
+    color: var(--color-muted);
+}
+
+/* Hervorgehobene Karte mit Farbverlauf */
+.stat-card--hero {
+    border: none;
+    background: var(--gradient-brand);
+    color: #ffffff;
+    box-shadow: 0 14px 34px rgba(99, 102, 241, 0.32);
+}
+
+.stat-card--hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+.stat-card--hero .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.stat-card--hero .stat-value {
+    color: #ffffff;
+}
+
+.stat-card--hero .stat-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.stat-card--hero .badge {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+/* BMI-Skala unter dem aktuellen Wert */
+.bmi-scale {
+    margin-top: 10px;
+}
+
+.bmi-scale__bar {
+    position: relative;
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.bmi-scale__seg {
+    height: 100%;
+}
+
+/* Breiten passend zur Skala 15–40 */
+.bmi-scale__seg--under {
+    width: 14%;
+    border-radius: 999px 0 0 999px;
+    background: #7dd3fc;
+}
+
+.bmi-scale__seg--normal {
+    width: 26%;
+    background: #86efac;
+}
+
+.bmi-scale__seg--over {
+    width: 20%;
+    background: #fcd34d;
+}
+
+.bmi-scale__seg--obese {
+    width: 40%;
+    border-radius: 0 999px 999px 0;
+    background: #fca5a5;
+}
+
+.bmi-scale__marker {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #312e81;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+    transition: left 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bmi-scale__labels {
+    position: relative;
+    height: 16px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    font-variant-numeric: tabular-nums;
+}
+
+.bmi-scale__labels span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.bmi-scale__labels span:nth-child(1) { left: 0; transform: none; }
+.bmi-scale__labels span:nth-child(2) { left: 14%; }
+.bmi-scale__labels span:nth-child(3) { left: 40%; }
+.bmi-scale__labels span:nth-child(4) { left: 60%; }
+.bmi-scale__labels span:nth-child(5) { right: 0; left: auto; transform: none; }
+
+/* Trend-Hinweis */
+.trend-chip {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+    font-weight: 600;
+}
+
+.trend-chip.trend-down {
+    background: var(--cat-normal-bg);
+    color: var(--cat-normal-fg);
+}
+
+.trend-chip.trend-up {
+    background: var(--cat-over-bg);
+    color: var(--cat-over-fg);
 }
 
 /* =========================
@@ -91,23 +250,57 @@ body {
    ========================= */
 
 .dashboard-card {
-    background: #ffffff;
     padding: 24px;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
 .dashboard-card h2 {
-    margin: 0 0 16px 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #111827;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.chart-legend__dot,
+.chart-legend__band {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.chart-legend__band {
+    margin-left: 10px;
+    border-radius: 3px;
+    background: var(--cat-normal-bg);
+    border: 1px solid var(--cat-normal-fg);
 }
 
 .chart-container {
     position: relative;
-    height: 280px;
+    height: 300px;
     width: 100%;
 }
 
@@ -115,8 +308,13 @@ body {
    Table Styles
    ========================= */
 
+.table-card {
+    padding-bottom: 8px;
+}
+
 .table-container {
     overflow-x: auto;
+    margin: 0 -24px;
 }
 
 .recent-trackings-table {
@@ -127,21 +325,39 @@ body {
 }
 
 .recent-trackings-table th {
-    background-color: #f9fafb;
-    color: #4b5563;
-    font-weight: 600;
-    padding: 12px 16px;
-    border-bottom: 2px solid #e5e7eb;
+    padding: 10px 24px;
+    background-color: var(--color-surface-muted);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .recent-trackings-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #e5e7eb;
-    color: #374151;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.recent-trackings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.recent-trackings-table tbody tr {
+    transition: background-color var(--transition);
 }
 
 .recent-trackings-table tbody tr:hover {
-    background-color: #f9fafb;
+    background-color: var(--color-hover);
+}
+
+.recent-trackings-table td strong {
+    color: var(--color-text);
+    font-weight: 700;
 }
 
 /* =========================
@@ -149,32 +365,48 @@ body {
    ========================= */
 
 .badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 10px;
-    border-radius: 9999px;
+    border-radius: 999px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 650;
+}
+
+.badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
 .badge-underweight {
-    background-color: #e0f2fe;
-    color: #0369a1;
+    background-color: var(--cat-under-bg);
+    color: var(--cat-under-fg);
 }
 
 .badge-normal {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: var(--cat-normal-bg);
+    color: var(--cat-normal-fg);
 }
 
 .badge-overweight {
-    background-color: #fef3c7;
-    color: #b45309;
+    background-color: var(--cat-over-bg);
+    color: var(--cat-over-fg);
 }
 
 .badge-obese {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: var(--cat-obese-bg);
+    color: var(--cat-obese-fg);
 }
+
+/* In der Verlaufskarte immer gut lesbar */
+.stat-card--hero .badge-underweight { color: #0369a1; }
+.stat-card--hero .badge-normal { color: #15803d; }
+.stat-card--hero .badge-overweight { color: #b45309; }
+.stat-card--hero .badge-obese { color: #b91c1c; }
 
 /* =========================
    Responsive Design
@@ -182,16 +414,27 @@ body {
 
 @media (max-width: 640px) {
     .dashboard-wrapper {
-        padding: 16px;
         gap: 16px;
     }
 
+    .stat-value {
+        font-size: 34px;
+    }
+
     .chart-container {
-        height: 220px;
+        height: 230px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .table-container {
+        margin: 0 -18px;
     }
 
     .recent-trackings-table th,
     .recent-trackings-table td {
-        padding: 8px 10px;
+        padding: 10px 18px;
     }
 }

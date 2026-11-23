@@ -4,32 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gewicht eingeben – BMI Web App</title>
+    <link rel="stylesheet" href="../shared/theme.css">
     <link rel="stylesheet" href="../../public/css/styles.min.css">
     <script src="./forms.js" defer></script>
   </head>
-  <body class="bg-slate-50 p-8 text-slate-900">
-    <main class="mx-auto max-w-sm">
-      <h1 class="text-2xl font-bold">Gewicht</h1>
-      <form id="weight-form" class="mt-4">
-        <label for="weight" class="sr-only">Gewicht in Kilogramm</label>
-        <div class="flex items-center gap-2">
-          <input
-            id="weight"
-            name="weight"
-            type="number"
-            min="0.1"
-            step="0.1"
-            inputmode="decimal"
-            placeholder="z. B. 75,5"
-            required
-            class="w-full min-w-0 rounded border border-slate-300 bg-white px-3 py-2 focus:outline-blue-700"
-          >
-          <span aria-hidden="true" class="text-slate-600">kg</span>
-          <button type="submit" class="rounded bg-blue-700 px-3 py-2 text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">OK</button>
+  <body class="p-8">
+    <main class="mx-auto flex max-w-xl flex-col gap-6">
+      <header class="page-heading">
+        <h1>Gewicht eintragen</h1>
+        <p>Trage dein aktuelles Gewicht ein – daraus wird dein BMI berechnet.</p>
+      </header>
+
+      <form id="weight-form" class="card flex flex-col gap-5 p-7">
+        <div class="flex items-center gap-4">
+          <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-xl bg-(--color-primary-soft) text-(--color-primary)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+              <path d="M6 7h12l2 13H4L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 12l2-2"/>
+            </svg>
+          </span>
+          <div>
+            <p class="m-0 text-base font-semibold text-(--color-text)">Neuer Eintrag</p>
+            <p class="m-0 text-sm text-(--color-muted)">Gewicht in Kilogramm, eine Nachkommastelle</p>
+          </div>
         </div>
-        <p id="weight-result" role="status" class="mt-2 text-sm text-slate-600"></p>
+
+        <label for="weight" class="sr-only">Gewicht in Kilogramm</label>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <input
+              id="weight"
+              name="weight"
+              type="number"
+              min="0.1"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="z. B. 75,5"
+              required
+              class="w-full min-w-0 rounded-xl border border-(--color-border) bg-(--color-surface-muted) py-3.5 pr-14 pl-4 text-lg font-semibold text-(--color-text) tabular-nums transition placeholder:font-normal placeholder:text-(--color-muted) hover:border-(--color-primary) focus:border-(--color-primary) focus:bg-(--color-surface) focus:shadow-(--ring) focus:outline-none"
+            >
+            <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-semibold text-(--color-muted)">kg</span>
+          </div>
+          <button type="submit" class="cursor-pointer rounded-xl border-0 bg-(image:--gradient-brand) px-7 py-3.5 text-base font-semibold text-white shadow-[0_8px_20px_rgba(99,102,241,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(99,102,241,0.45)] active:translate-y-0 focus-visible:shadow-(--ring) focus-visible:outline-none">Speichern</button>
+        </div>
+        <p id="weight-result" role="status" class="m-0 min-h-5 text-sm font-medium text-(--color-success)"></p>
       </form>
-      <a class="mt-4 inline-block text-blue-700 underline" href="../index/index.html">Zur Startseite</a>
+
+      <a class="standalone-only inline-flex items-center gap-1.5 self-start text-sm font-medium text-(--color-primary) no-underline hover:underline" href="../index/index.html">
+        <span aria-hidden="true">←</span> Zur Startseite
+      </a>
     </main>
   </body>
 </html>

@@ -4,14 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Einstellungen</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="settings.css" />
   </head>
   <body>
-    <header class="app-header page-header">
+    <div class="settings-page">
+    <header class="page-heading">
       <h1 class="page-title" id="settings-title">Einstellungen</h1>
+      <p>Konto, persönliche Angaben und Darstellung verwalten.</p>
     </header>
 
-    <main class="app-main page-body">
+    <div class="page-body">
       <div class="settings-stack">
         <form class="settings-form" id="settings-form" novalidate>
           <section class="settings-group">
@@ -82,10 +85,16 @@
             <div class="field">
               <div class="theme-options">
                 <input class="theme-options__input" type="radio" id="theme-light" name="theme" value="light" />
-                <label class="theme-options__button" for="theme-light">Light</label>
+                <label class="theme-options__button" for="theme-light">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                  Light
+                </label>
 
                 <input class="theme-options__input" type="radio" id="theme-dark" name="theme" value="dark" />
-                <label class="theme-options__button" for="theme-dark">Dark</label>
+                <label class="theme-options__button" for="theme-dark">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  Dark
+                </label>
               </div>
             </div>
           </section>
@@ -150,7 +159,8 @@
 
         </form>
       </div>
-    </main>
+    </div>
+    </div>
 
     <script src="settings.js"></script>
   </body>
