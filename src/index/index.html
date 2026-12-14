@@ -99,8 +99,10 @@
 
                 // Load and execute scripts in order
                 for (const script of scripts) {
+                    if (script.getAttribute("type") === "module") continue;
                     const src = script.getAttribute("src");
                     if (src) {
+                        if (src.includes("@vite")) continue;
                         const scriptUrl = new URL(src, new URL(url, window.location.href)).href;
                         const scriptRes = await fetch(scriptUrl, { cache: "no-store" });
                         if (!scriptRes.ok) throw new Error(`Script konnte nicht geladen werden: ${scriptUrl}`);
