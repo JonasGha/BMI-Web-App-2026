@@ -1,1 +1,260 @@
-# Styles
+/* Gewichtseingabe – Design angelehnt an Dashboard und Einstellungen.
+   Alle Regeln sind auf .weight-page beschränkt, weil die Seite auch in
+   index.html eingebettet wird und dort nichts anderes überschreiben soll. */
+
+.weight-page {
+  --wp-bg: #f4f6f8;
+  --wp-surface: #ffffff;
+  --wp-text: #1f2937;
+  --wp-heading: #111827;
+  --wp-muted: #6b7280;
+  --wp-border: #e5e7eb;
+  --wp-accent: #1f2937;
+  --wp-danger: #b42318;
+  --wp-success: #1a7f4b;
+  --wp-radius: 8px;
+  --wp-radius-card: 16px;
+  --wp-spacing: 16px;
+
+  box-sizing: border-box;
+  max-width: 560px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--wp-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .weight-page {
+    --wp-bg: #0b0f17;
+    --wp-surface: #1f2937;
+    --wp-text: #f3f4f6;
+    --wp-heading: #f9fafb;
+    --wp-muted: #9ca3af;
+    --wp-border: #374151;
+    --wp-accent: #e5e7eb;
+    --wp-danger: #ff8a80;
+    --wp-success: #6ee7a8;
+  }
+}
+
+:root[data-theme="dark"] .weight-page {
+  --wp-bg: #0b0f17;
+  --wp-surface: #1f2937;
+  --wp-text: #f3f4f6;
+  --wp-heading: #f9fafb;
+  --wp-muted: #9ca3af;
+  --wp-border: #374151;
+  --wp-accent: #e5e7eb;
+  --wp-danger: #ff8a80;
+  --wp-success: #6ee7a8;
+}
+
+.weight-page *,
+.weight-page *::before,
+.weight-page *::after {
+  box-sizing: border-box;
+}
+
+/* Nur beim direkten Öffnen von forms.html */
+.weight-page-body {
+  margin: 0;
+  padding: 30px;
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+:root[data-theme="dark"] .weight-page-body {
+  background: #0b0f17;
+}
+
+/* --- Kopfbereich ----------------------------------------------------- */
+
+.weight-page__header {
+  margin-bottom: calc(var(--wp-spacing) * 1.5);
+}
+
+.weight-page__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--wp-heading);
+}
+
+.weight-page__subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--wp-muted);
+}
+
+/* --- Karte ----------------------------------------------------------- */
+
+.weight-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--wp-spacing) * 1.25);
+  padding: 30px;
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-card);
+  background: var(--wp-surface);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.weight-card__title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wp-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Felder ---------------------------------------------------------- */
+
+.weight-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weight-field__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.weight-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.weight-field__input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 48px 12px 14px;
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+  background: var(--wp-bg);
+  color: var(--wp-text);
+  font: inherit;
+  font-size: 1.1rem;
+  transition: border-color 0.2s ease;
+}
+
+/* Zahlen-Pfeile ausblenden, damit sie nicht mit der Einheit kollidieren */
+.weight-field__input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.weight-field__input::-webkit-outer-spin-button,
+.weight-field__input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.weight-field__input::placeholder {
+  color: var(--wp-muted);
+}
+
+.weight-field__input:hover {
+  border-color: var(--wp-muted);
+}
+
+.weight-field__input:focus-visible {
+  outline: 2px solid var(--wp-accent);
+  outline-offset: 2px;
+}
+
+.weight-field__input[aria-invalid="true"] {
+  border-color: var(--wp-danger);
+}
+
+.weight-field__unit {
+  position: absolute;
+  right: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wp-muted);
+  pointer-events: none;
+}
+
+.weight-field__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--wp-muted);
+}
+
+.weight-field__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--wp-danger);
+}
+
+.weight-field__error:empty {
+  display: none;
+}
+
+/* --- Button und Status ----------------------------------------------- */
+
+.weight-button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  border: 1px solid var(--wp-accent);
+  border-radius: var(--wp-radius);
+  background: var(--wp-accent);
+  color: var(--wp-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.weight-button:hover {
+  opacity: 0.88;
+}
+
+.weight-button:active {
+  transform: scale(0.98);
+}
+
+.weight-button:focus-visible {
+  outline: 2px solid var(--wp-accent);
+  outline-offset: 2px;
+}
+
+.weight-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.weight-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--wp-muted);
+}
+
+.weight-status--success {
+  color: var(--wp-success);
+}
+
+.weight-status--error {
+  color: var(--wp-danger);
+}
+
+/* --- Responsive ------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .weight-page-body {
+    padding: 16px;
+  }
+
+  .weight-card {
+    padding: 20px;
+  }
+
+  .weight-button {
+    align-self: stretch;
+  }
+}

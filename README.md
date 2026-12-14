@@ -41,7 +41,7 @@ mit ihrer Verzeichnisstruktur bereitstellen. Die Startseite ist `src/index/index
 
 John - Front Page, Graphen
 
-Jonas - Formulare, Berechnung BMI
+Jonas - Formulare, Berechnung BMI (Gewicht + Körpergröße, siehe `src/forms/README.md`)
 
 Malte - Einstellungen (Dark Mode, Email Adresse, User, PW, PW ändern, Geschlecht, Wunsch BMI)
 
@@ -50,6 +50,14 @@ Jan - Gemini, lokale KI -> Auswertung von den Daten (Handlungsempfehlung, Motiva
 Alex - Datenbanken, Tabelle, API
 
 Zilke - Hardware besorgen (Raspberry PI 5 4gb, 32gb SD )
+
+## Gewicht eintragen
+
+Unter **forms** werden Gewicht (kg) und Körpergröße (cm) eingegeben. Die Größe
+ist aus den Einstellungen vorausgefüllt; wird sie geändert, speichert das
+Formular sie dort mit. Nach dem Speichern zeigt es BMI und Kategorie an.
+Das Formular nutzt dasselbe Design wie Dashboard und Einstellungen,
+inklusive Dark Mode. Details: `src/forms/README.md`.
 
 ## Datenquelle konfigurieren
 
@@ -71,8 +79,9 @@ docker compose up -d --build
 ```
 
 Die App läuft unter http://localhost:8080. Docker verwendet automatisch PostgreSQL
-statt Browser-Speicher. Zuerst die Einstellungen speichern, dann unter forms ein
-Gewicht eintragen; die Tabelle lädt die Einträge aus der Datenbank.
+statt Browser-Speicher. Unter forms Gewicht und Körpergröße eintragen; die Größe
+wird dabei in den Einstellungen gespeichert. Die Tabelle lädt die Einträge aus
+der Datenbank.
 Browserdaten werden nicht automatisch importiert. Es gibt ein gemeinsames Profil,
 noch keine Benutzeranmeldung oder Passwortverwaltung. Der Port ist nur lokal
 freigegeben; dies ist kein öffentliches Internet-Deployment.
